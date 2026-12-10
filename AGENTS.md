@@ -3,6 +3,10 @@
 > Master contract for this repository: what it is, how it is worked, and what is
 > never allowed. `README.md` covers setup and deployment; `HANDOVER.md` covers
 > current state.
+>
+> **Universal rules:** the factory standard for board projects,
+> `/opt/factory/standards/agents/AGENTS.board.md`, installed with the agent runtime. The
+> specifics below add to it, never contradict it.
 
 ## What this is
 
@@ -12,31 +16,23 @@ adds time-and-materials budgets, rates, burn and export on top — without chang
 Plane.
 
 - **Repo:** https://github.com/atakumi-global/atak-int-airtime
-- **Plane project:** `INTAIRTIME` — see `.plane.json`
+- **Board:** GitHub issues in this repository; the owner decides in the cards app
 - **Branch flow:** `dev` (default) → `stage` → `prod`, promoted only by the manual
   **Promote to stage** / **Promote to prod** workflows (production approved in the
   GitHub `prod` environment).
 - **Data policy:** `standard` — see `atakumi-global/factory-config`
 - **Knowledge base:** https://github.com/atakumi-global/kb-atak-int-airtime
 
-## Plane — this project
+## The board — source of truth
 
-The Plane rules (lifecycle, estimates, approval by state, pickup, links) are in the
-factory standard section above. Project specifics:
+Work is tracked in the GitHub issues of `atakumi-global/atak-int-airtime`: https://github.com/atakumi-global/atak-int-airtime/issues. The owner decides in the cards app. The board rules (states, the owner's swipes, milestones, `board`) are in the factory standard, loaded with the agent runtime; this section adds the project specifics.
 
-- Workspace **`atakumi`**, project **Airtime**, identifier **`INTAIRTIME`**; ids in
-  `.plane.json`.
-- **Pickup:** items assigned to `martijn+agent@atakumi.com` in **Todo**.
-- Designs link to their feature as **child** items.
-
-### Links — always clickable
-
-- Base `https://plane.atakumi.net`; workspace `atakumi`, project `INTAIRTIME` (`e7756e01-aeaf-4c66-9dfe-cc189a792546`).
-- **Issue list:** `https://plane.atakumi.net/atakumi/projects/e7756e01-aeaf-4c66-9dfe-cc189a792546/issues/`
-- **Work item:** that path plus `{work-item-uuid}/` — trailing slash is fine. The bare project root 404s, so link the `/issues/` list instead.
-- **Format:** `[INTAIRTIME-32 — Short title](https://plane.atakumi.net/atakumi/projects/e7756e01-aeaf-4c66-9dfe-cc189a792546/issues/<work-item-uuid>/)`
-- The work-item UUID is the item's `id` field (`workitem retrieve`, or `retrieve_by_identifier`). The human identifier (`INTAIRTIME-32`) is not in the URL.
-- Every mention of a work item in a reply carries its link. No link means an incomplete answer.
+- **State** is the label `factory: <state>`. Read and change it only with `board`; `board get <N>` again right before you act or report on an issue.
+- **Issue numbers are assigned by GitHub.** Never choose, invent or reuse one. Refer to an issue as `#N` with its link: `https://github.com/atakumi-global/atak-int-airtime/issues/N`.
+- **Approval is the owner's.** ready, approved, fix, live and answered come only from his swipes; an agent never approves.
+- **Hand-over:** the owner hands work over per GitHub milestone. An issue without a milestone is not picked up.
+- **Branches** use the identifier `INTAIRTIME`: `feat/INTAIRTIME-<N>-<k>-<slug>`.
+- **The factory moved this project's work off Plane** (2026-12-10). Identifiers such as `INTAIRTIME-32` in older commits, branches and documents are from that time; each moved issue names its old identifier in its first line. Airtime the product still integrates with Plane: that is what it does, and it is unaffected.
 
 ## Stack
 
@@ -114,10 +110,11 @@ For design work, confirm the change matches `prototypes/INTAIRTIME-16/v2`.
   it, not from memory.
 - `design-system/DESIGN.md` is the binding contract; the target is **WCAG 2.2 AA**
   in both light and dark.
-- New design outcomes are versioned under `prototypes/<work-item-id>/v<n>/`; a
+- New design outcomes are versioned under `prototypes/<issue>/v<n>/`; a
   previous version is never overwritten.
 
 ## Handover
 
-`HANDOVER.md` records current state, verified work and what is left. Update it
-whenever state changes.
+`HANDOVER.md` carries durable context: current state, battle scars, verified facts
+and known gaps. Live state of work is on the board only; never record board state in
+`HANDOVER.md`.
